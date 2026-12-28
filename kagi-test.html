@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kagi Security Test</title>
+</head>
+<body>
+  <h2>Controlled Security Verification</h2>
+  <p id="result">Starting test...</p>
+
+  <script>
+    (async () => {
+      const result = document.getElementById("result");
+
+      try {
+        const response = await fetch(
+          "https://kagi.com/settings/user_details",
+          {
+            method: "GET",
+            mode: "cors",
+            credentials: "include",
+            cache: "no-store"
+          }
+        );
+
+        const html = await response.text();
+
+        // Boolean check only. No credential extracted.
+        const credentialPresent =
+          /search\?token=[A-Za-z0-9._-]{60,}/.test(html);
+
+        const passed = response.ok && credentialPresent;
+
+        result.textContent =
+          "HTTP: " + response.status +
+          " | Authenticated content readable: " +
+          (passed ? "YES" : "NO");
+
+        document.title = passed
+          ? "KAGI-VALIDATION-PASS"
+          : "KAGI-VALIDATION-FAIL";
+
+      } catch (error) {
+        result.textContent =
+          "CORS request blocked or failed";
+
+        document.title = "KAGI-VALIDATION-FAIL";
+      }
+    })();
+  </script>
+</body>
+</html>
