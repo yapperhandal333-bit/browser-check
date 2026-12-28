@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smallweb Redirect Validation</title>
+</head>
+<body>
+  <h2>Smallweb Redirect Validation</h2>
+  <p>Manual, single-request security test.</p>
+
+  <form method="POST"
+        action="https://kagi.com/smallweb/like">
+
+    <input type="hidden"
+           name="url"
+           value="https://example.com/not-a-smallweb-post-test">
+
+    <input type="hidden"
+           name="next"
+           value="https://example.com/">
+
+    <button type="submit">Run redirect test</button>
+  </form>
+</body>
+</html>
